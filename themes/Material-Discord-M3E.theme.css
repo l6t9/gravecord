@@ -1,0 +1,306 @@
+/**
+ * @name Material Discord (Lampcord M3E)
+ * @author l6t9
+ * @version 3.1.0
+ * @description Material 3 Expressive / Material Discord theme adapted for Gravecord (Lampcord look), synced from KiiteShell/Matugen colors (colors.json). Regenerate with sync-lampcord-m3e-matugen.py.
+ */
+
+:root, body, .theme-dark, .theme-darker, .visual-refresh.theme-dark, .visual-refresh.theme-darker, .visual-refresh .theme-dark, .visual-refresh .theme-darker {
+  --m3-primary: #E0C56D;
+  --m3-on-primary: #3B2F00;
+  --m3-primary-container: #564500;
+  --m3-on-primary-container: #FDE186;
+  --m3-secondary: #D3C6A1;
+  --m3-on-secondary: #383016;
+  --m3-secondary-container: #4F462A;
+  --m3-on-secondary-container: #F0E2BB;
+  --m3-tertiary: #ABCFB0;
+  --m3-on-tertiary: #173721;
+  --m3-tertiary-container: #2E4E36;
+  --m3-on-tertiary-container: #C7ECCB;
+  --m3-error: #FFB4AB;
+  --m3-on-error: #690005;
+  --m3-error-container: #93000A;
+  --m3-on-error-container: #FFDAD6;
+  --m3-background: #16130B;
+  --m3-on-background: #E9E2D4;
+  --m3-surface: #16130B;
+  --m3-on-surface: #E9E2D4;
+  --m3-surface-variant: #4B4639;
+  --m3-on-surface-variant: #CEC6B4;
+  --m3-surface-dim: #16130B;
+  --m3-surface-bright: #2D2A21;
+  --m3-surface-container-lowest: #110E07;
+  --m3-surface-container-low: #1E1B13;
+  --m3-surface-container: #221F17;
+  --m3-surface-container-high: #2D2A21;
+  --m3-surface-container-highest: #38342B;
+  --m3-outline: #979080;
+  --m3-outline-variant: #4B4639;
+  --m3-inverse-surface: #E9E2D4;
+  --m3-inverse-on-surface: #343027;
+  --m3-inverse-primary: #715C0D;
+  --m3-scrim: #000000;
+  --m3-shadow: #000000;
+
+
+  --font-primary: "Google Sans Flex", "Google Sans", "Inter", "gg sans", "Noto Sans", sans-serif;
+  --font-display: "Google Sans Flex", "Google Sans", "Inter", "gg sans", "Noto Sans", sans-serif;
+  --font-code: "JetBrainsMono Nerd Font", "JetBrains Mono", "Maple Mono", "gg mono", monospace;
+
+  --radius-none: 0px;
+  --radius-xl: 24px;
+  --radius-xxl: 28px;
+
+  --app-frame-background: #2D2A21;
+  --app-frame-border: transparent;
+  --background-base-lowest: #16130B;
+  --background-base-lower: #1E1B13;
+  --background-base-low: #16130B;
+  --background-surface-high: #2D2A21;
+  --background-surface-higher: #38342B;
+  --background-surface-highest: #38342B;
+  --background-surface-low: #1E1B13;
+  --bg-surface-raised: #38342B;
+  --bg-base-primary: #16130B;
+  --bg-base-secondary: #1E1B13;
+  --bg-base-tertiary: #221F17;
+  --bg-overlay-floating: #221F17;
+  --background-floating: #221F17;
+  --background-primary: #16130B;
+  --background-secondary: #1E1B13;
+  --background-secondary-alt: #221F17;
+  --background-tertiary: #221F17;
+  --background-accent: #38342B;
+  --modal-background: #1E1B13;
+  --modal-footer-background: #221F17;
+  --panel-bg: #16130B;
+  --card-background-default: #221F17;
+  --card-primary-bg: #221F17;
+  --card-secondary-bg: #2D2A21;
+  --card-secondary-pressed-bg: #38342B;
+  --home-background: #16130B;
+
+  --chat-background: #16130B;
+  --chat-background-default: #16130B;
+  --channel-background-default: #1E1B13;
+  --background-message-hover: rgba(233, 226, 212, 0.05);
+  --background-message-highlight: rgba(224, 197, 109, 0.1);
+  --background-message-highlight-hover: rgba(224, 197, 109, 0.16);
+  --background-mentioned: rgba(224, 197, 109, 0.1);
+  --background-mentioned-hover: rgba(224, 197, 109, 0.16);
+  --message-mentioned-background-default: rgba(224, 197, 109, 0.1);
+  --message-mentioned-background-hover: rgba(224, 197, 109, 0.16);
+  --message-highlight-background-default: rgba(224, 197, 109, 0.1);
+  --message-highlight-background-hover: rgba(224, 197, 109, 0.16);
+  --message-background-hover: rgba(233, 226, 212, 0.05);
+
+  --text-default: #E9E2D4;
+  --text-normal: #E9E2D4;
+  --text-muted: #CEC6B4;
+  --text-subtle: #CEC6B4;
+  --text-strong: #E9E2D4;
+  --text-primary: #E9E2D4;
+  --text-secondary: #CEC6B4;
+  --text-tertiary: #CEC6B4;
+  --text-invert: #1E1B13;
+  --text-link: #E0C56D;
+  --text-brand: #E0C56D;
+  --text-feedback-critical: #FFB4AB;
+  --text-feedback-info: #E0C56D;
+  --header-primary: #E9E2D4;
+  --header-secondary: #CEC6B4;
+  --header-muted: #CEC6B4;
+  --chat-text-muted: #CEC6B4;
+  --channels-default: #CEC6B4;
+  --channel-icon: #CEC6B4;
+  --embed-title: #E9E2D4;
+
+  --interactive-text-default: #CEC6B4;
+  --interactive-text-hover: #E9E2D4;
+  --interactive-text-active: #E9E2D4;
+  --interactive-muted: #4B4639;
+  --interactive-icon-default: #CEC6B4;
+  --interactive-icon-hover: #E9E2D4;
+  --interactive-icon-active: #E9E2D4;
+  --icon-default: #CEC6B4;
+  --icon-muted: #CEC6B4;
+  --icon-subtle: #CEC6B4;
+  --icon-strong: #E9E2D4;
+  --icon-primary: #E9E2D4;
+  --icon-secondary: #CEC6B4;
+  --icon-tertiary: #CEC6B4;
+  --icon-invert: #1E1B13;
+
+  --background-mod-subtle: rgba(233, 226, 212, 0.05);
+  --background-mod-muted: rgba(233, 226, 212, 0.08);
+  --background-mod-normal: rgba(233, 226, 212, 0.12);
+  --background-mod-strong: rgba(233, 226, 212, 0.16);
+  --background-modifier-hover: rgba(233, 226, 212, 0.05);
+  --background-modifier-active: rgba(233, 226, 212, 0.08);
+  --background-modifier-selected: rgba(233, 226, 212, 0.12);
+  --background-modifier-accent: rgba(151, 144, 128, 0.2);
+  --interactive-background-default: rgba(233, 226, 212, 0.05);
+  --interactive-background-hover: rgba(233, 226, 212, 0.08);
+  --interactive-background-active: rgba(233, 226, 212, 0.12);
+  --interactive-background-selected: #2D2A21;
+
+  --brand-500: #E0C56D;
+  --background-brand: #E0C56D;
+  --blurple-50: #E0C56D;
+  --control-brand-foreground: #E0C56D;
+  --control-brand-foreground-new: #E0C56D;
+  --text-brand: #E0C56D;
+  --mention-background: rgba(224, 197, 109, 0.2);
+  --mention-foreground: #E0C56D;
+
+  --control-primary-background-default: #E0C56D;
+  --control-primary-background-hover: #FDE186;
+  --control-primary-background-active: #E0C56D;
+  --control-primary-text-default: #3B2F00;
+  --control-primary-text-hover: #3B2F00;
+  --control-primary-text-active: #3B2F00;
+  --control-primary-icon-default: #3B2F00;
+  --control-primary-icon-hover: #3B2F00;
+  --control-primary-icon-active: #3B2F00;
+  --control-primary-border-default: transparent;
+  --control-primary-border-hover: transparent;
+  --control-primary-border-active: transparent;
+
+  --control-secondary-background-default: #4F462A;
+  --control-secondary-background-hover: #38342B;
+  --control-secondary-background-active: #564500;
+  --control-secondary-text-default: #F0E2BB;
+  --control-secondary-text-hover: #FDE186;
+  --control-secondary-text-active: #FDE186;
+  --control-secondary-icon-default: #F0E2BB;
+  --control-secondary-icon-hover: #FDE186;
+  --control-secondary-icon-active: #FDE186;
+  --control-secondary-border-default: #4B4639;
+  --control-secondary-border-hover: #979080;
+  --control-secondary-border-active: #979080;
+
+  --control-critical-primary-background-default: #FFB4AB;
+  --control-critical-primary-background-hover: #FFDAD6;
+  --control-critical-primary-background-active: #FFB4AB;
+  --control-critical-primary-text-default: #690005;
+  --control-critical-primary-text-hover: #690005;
+  --control-critical-primary-text-active: #690005;
+  --control-critical-primary-icon-default: #690005;
+  --control-critical-primary-icon-hover: #690005;
+  --control-critical-primary-icon-active: #690005;
+
+  --input-background-default: #2D2A21;
+  --input-background-active: #38342B;
+  --input-background-hover: #38342B;
+  --input-border-default: #4B4639;
+  --input-border-hover: #979080;
+  --input-border-active: #E0C56D;
+  --input-placeholder-text-default: #CEC6B4;
+  --input-text-default: #E9E2D4;
+  --input-icon-default: #CEC6B4;
+
+  --border-default: #4B4639;
+  --border-muted: rgba(151, 144, 128, 0.24);
+  --border-subtle: rgba(151, 144, 128, 0.2);
+  --border-strong: #979080;
+  --border-faint: rgba(151, 144, 128, 0.16);
+  --border-focus: #E0C56D;
+  --chat-border: rgba(151, 144, 128, 0.16);
+
+  --status-positive: #3ba55c;
+  --status-warning: #faa61a;
+  --status-danger: #ed4245;
+  --status-online: #3ba55c;
+  --status-idle: #faa61a;
+  --status-dnd: #ed4245;
+  --status-offline: #747f8d;
+  --user-status-online: #3ba55c;
+  --user-status-idle: #faa61a;
+  --user-status-dnd: #ed4245;
+  --user-status-invisible: #747f8d;
+  --user-status-offline: #747f8d;
+  --user-status-twitch: #593a93;
+
+  --scrollbar-auto-thumb: #4B4639;
+  --scrollbar-auto-track: transparent;
+  --scrollbar-thin-thumb: #4B4639;
+  --scrollbar-thin-track: transparent;
+  --scrollbar-auto-scrollbar-color-thumb: #4B4639;
+  --scrollbar-auto-scrollbar-color-track: transparent;
+
+  --embed-background: #221F17;
+  --embed-background-alternate: #2D2A21;
+  --code-background: #221F17;
+  --spoiler-hidden-background: #38342B;
+  --spoiler-hidden-background-hover: #4F462A;
+  --spoiler-revealed-background: #221F17;
+  --textbox-markdown-syntax: #CEC6B4;
+  --background-code: rgba(224, 197, 109, 0.08);
+
+  --switch-background-default: #4B4639;
+  --switch-background-hover: #979080;
+  --switch-background-active: #564500;
+  --switch-background-selected-default: #E0C56D;
+  --switch-background-selected-hover: #FDE186;
+  --switch-background-selected-active: #E0C56D;
+  --switch-border-default: #979080;
+  --switch-border-hover: #CEC6B4;
+  --switch-border-selected-default: #E0C56D;
+  --switch-border-selected-hover: #FDE186;
+  --switch-thumb-background-default: #CEC6B4;
+  --switch-thumb-background-selected-default: #3B2F00;
+  --switch-thumb-icon-default: #38342B;
+  --switch-thumb-icon-active: #E0C56D;
+
+  --progressbar-track-background: #4B4639;
+  --progressbar-indicator-background: #E0C56D;
+}
+
+
+.name_TNyK-N { color: var(--m3-on-surface-variant); }
+.modeSelected_TNyK-N .name_TNyK-N { color: var(--m3-on-surface); }
+.wrapper_TNyK-N:hover .name_TNyK-N { color: var(--m3-on-surface); }
+.name_yOdhm_ { color: var(--m3-on-surface-variant); font-size: 12px; font-weight: 600; }
+.membersGroup_86es0b { color: var(--m3-on-surface-variant); font-size: 12px; font-weight: 600; }
+.interactive_zln_tS { color: var(--m3-on-surface-variant); }
+.interactive_zln_tS.interactiveSelected_zln_tS { color: var(--m3-on-surface); background-color: var(--m3-surface-container-high); }
+.item_xyJHva { color: var(--m3-on-surface-variant); }
+.item_xyJHva.active_xyJHva { color: var(--m3-on-surface); background-color: var(--m3-secondary-container); }
+
+.channelTextArea_z_gUBg, .channelTextArea_2x8-Qn { background-color: var(--m3-surface-container-high); /* radius handled in Rust UI */ border: 0 solid transparent; }
+.scrollableContainer_2x8-Qn, .themedBackground_2x8-Qn { background-color: transparent; }
+/* Account panel pill shape */
+.visual-refresh .panels_pog62O {
+  /* radius handled in Rust UI */
+}
+
+[class*="search_"] > [class*="searchBar_"], .searchBar_i16Ad0 { /* radius handled in Rust UI */ background-color: var(--m3-surface-container-high); }
+.mention.interactive { /* radius handled in Rust UI */ color: var(--m3-primary); background-color: rgba(224, 197, 109, 0.2); }
+li[id^="chat-messages-"] [class*="mentioned_"]::before { width: auto; background-color: rgba(224, 197, 109, 0.1); }
+li[id^="chat-messages-"] [class*="mentioned_"]:hover::before { background-color: rgba(224, 197, 109, 0.16); }
+li[id^="chat-messages-"] [class*="mentioned_"]::after { content: ""; width: 2px; background-color: var(--m3-primary); }
+.cozy_2i8Bfm .timestamp_2i8Bfm { color: var(--m3-on-surface-variant); }
+.compact_2i8Bfm .timestamp_2i8Bfm { color: var(--m3-on-surface-variant); }
+.guildSeparator_3WHVfy { display: none; }
+.fixedContent_cR4ic2 .wrapper_UcGqzv { background-color: var(--m3-surface-container-high); /* radius handled in Rust UI */ }
+
+
+
+/* Context menus / popouts: M3 card surfaces */
+[class*="menu_"], [class*="popout_"], [class*="layerContainer_"] [role="menu"] {
+  background-color: var(--m3-surface-container);
+  /* radius handled in Rust UI */
+  border: 1px solid var(--m3-outline-variant);
+}
+[class*="menu_"] [role="menuitem"], [class*="menu_"] [role="menuitemcheckbox"], [class*="menu_"] [role="menuitemradio"] {
+  margin: 2px 4px;
+}
+[class*="menu_"] [role="separator"] {
+  border-color: var(--m3-outline-variant);
+}
+
+/* Member list cards */
+.member_cff088, .layout_f91b4b {
+  /* radius handled in Rust UI */
+}
