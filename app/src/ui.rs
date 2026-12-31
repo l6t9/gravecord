@@ -892,13 +892,16 @@ fn theme_icon_tints() -> Option<dc_themes::IconTints> {
 
 /// `.sidebarList_pog62O` (795186): the list's start and, unless a notice sits above it, top border in `token`, with
 /// the 12px top-start corner, or the fill, border and corner the theme gives the list.
+/// In a floating layout the panel behind the list already draws them.
 pub(crate) fn sidebar_list_edge(top: bool, token: &str) -> gpui::Div {
     let frame = theme_frame().sidebar_list;
+    let floating = theme_layout().is_some();
     let width = px(frame.border_width.unwrap_or(1.));
-    div()
-        .absolute()
-        .inset_0()
-        .when_some(frame.background, |edge, fill| edge.bg(rgba(fill)))
+    let edge = div().absolute().inset_0();
+    if floating {
+        return edge;
+    }
+    edge.when_some(frame.background, |edge, fill| edge.bg(rgba(fill)))
         .border_l(width)
         .when(top, |edge| {
             edge.border_t(width)
@@ -1630,10 +1633,11 @@ pub(super) fn theme_panel(
     layout: dc_themes::ThemeLayout,
     content: impl IntoElement,
 ) -> gpui::Div {
+    let radius = theme_panel_radius_for(id, layout);
     div()
         .relative()
-        .rounded(px(layout.radius))
-        .bg(theme_panel_fill(layout))
+        .rounded(px(radius))
+        .bg(theme_panel_fill_for(id, layout))
         .child(content)
         .children(theme_panel_border(id, layout))
 }
@@ -1706,6 +1710,31 @@ pub(crate) fn theme_panel_fill(layout: dc_themes::ThemeLayout) -> Rgba {
         .unwrap_or_else(|| color("--background-base-lower"))
 }
 
+/// Per-panel fill for a floating panel. Uses a panel-specific frame background when the theme
+/// sets one (e.g. transparent guild rail, or a distinct account-panel surface), otherwise falls
+/// back to the shared floating layout fill.
+fn theme_panel_fill_for(id: &'static str, layout: dc_themes::ThemeLayout) -> Rgba {
+    let frame = theme_frame();
+    let specific = match panel_label_slot(id) {
+        Some(dc_themes::PanelLabelSlot::Guilds) => frame.guilds.background,
+        Some(dc_themes::PanelLabelSlot::SidebarList) => frame.sidebar_list.background,
+        Some(dc_themes::PanelLabelSlot::Panels) => frame.panels.background,
+        _ => None,
+    };
+    specific.map(rgba).unwrap_or_else(|| theme_panel_fill(layout))
+}
+
+fn theme_panel_radius_for(id: &'static str, layout: dc_themes::ThemeLayout) -> f32 {
+    let frame = theme_frame();
+    let specific = match panel_label_slot(id) {
+        Some(dc_themes::PanelLabelSlot::Guilds) => frame.guilds.radius,
+        Some(dc_themes::PanelLabelSlot::SidebarList) => frame.sidebar_list.radius,
+        Some(dc_themes::PanelLabelSlot::Panels) => frame.panels.radius,
+        _ => None,
+    };
+    specific.unwrap_or(layout.radius)
+}
+
 /// The border of a floating-panel theme's panel, laid over the panel's edge as its last child.
 fn theme_panel_border(id: &'static str, layout: dc_themes::ThemeLayout) -> Option<AnyElement> {
     let label =
@@ -1713,12 +1742,13 @@ fn theme_panel_border(id: &'static str, layout: dc_themes::ThemeLayout) -> Optio
     if layout.border_width <= 0. && label.is_none() {
         return None;
     }
+    let radius = theme_panel_radius_for(id, layout);
     let border_el = (layout.border_width > 0.).then(|| {
         let edge = div()
             .id(id)
             .absolute()
             .inset_0()
-            .rounded(px(layout.radius))
+            .rounded(px(radius))
             .border(px(layout.border_width))
             .border_color(
                 layout
@@ -11808,20 +11838,24 @@ impl Root {
             (self.user_panel_height.unwrap_or(px(58.)) + px(density.space_xs() - 16.)).max(px(0.))
         };
         // `.guilds_pog62O` (795186): the fill, corners and border a theme gives the server list.
+        // In a floating layout the panel behind the rail already draws them.
         let frame = theme_frame().guilds;
+        let floating = layout.is_some();
         div()
             .flex_none()
             .w(px(rail_w))
             .h_full()
-            .when_some(frame.background, |rail, fill| rail.bg(rgba(fill)))
-            .when_some(frame.radius, |rail, radius| rail.rounded(px(radius)))
-            .when_some(frame.border_width.filter(|width| *width > 0.), |rail, width| {
-                rail.border(px(width)).border_color(
-                    frame
-                        .border_color
-                        .map(rgba)
-                        .unwrap_or_else(|| color("--app-frame-border")),
-                )
+            .when(!floating, |rail| {
+                rail.when_some(frame.background, |rail, fill| rail.bg(rgba(fill)))
+                    .when_some(frame.radius, |rail, radius| rail.rounded(px(radius)))
+                    .when_some(frame.border_width.filter(|width| *width > 0.), |rail, width| {
+                        rail.border(px(width)).border_color(
+                            frame
+                                .border_color
+                                .map(rgba)
+                                .unwrap_or_else(|| color("--app-frame-border")),
+                        )
+                    })
             })
             .flex()
             .flex_col()

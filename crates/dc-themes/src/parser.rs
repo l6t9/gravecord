@@ -4747,6 +4747,26 @@ body {
     }
 
     #[test]
+    fn floating_layout_keeps_per_panel_guild_fill_and_radius() {
+        let css = r#"
+.visual-refresh .guilds_pog62O,
+.visual-refresh .sidebarList_pog62O,
+.visual-refresh .panels_pog62O,
+.visual-refresh .chatContent_z_gUBg { background-color: #111111; border-radius: 16px; border: 0 solid transparent; }
+.visual-refresh .guilds_pog62O { background-color: rgba(0, 0, 0, 0.5); border-radius: 20px; margin-right: 8px; margin-bottom: 0; }
+.visual-refresh .sidebar_pog62O { margin: 0 8px 8px 8px; }
+.visual-refresh .container_86es0b { margin-left: 8px; }
+.visual-refresh .page_pog62O { padding-right: 8px; }
+"#;
+        let res = compile_stylesheets(&[css], Theme::Darker);
+        let layout = res.layout.expect("floating layout");
+        assert_eq!(layout.gap, 8.);
+        assert_eq!(layout.radius, 16.);
+        assert_eq!(res.frame.guilds.background, Some(0x0000_0080));
+        assert_eq!(res.frame.guilds.radius, Some(20.));
+    }
+
+    #[test]
     fn no_layout_without_space_between_panels() {
         assert_eq!(compile_stylesheets(&[], Theme::Darker).layout, None);
         let css = r#"
